@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Selamat Ulang Tahun, Khairul Fahmi</title>
+<link rel="icon" href="icon.jpg"><link rel="apple-touch-icon" href="icon.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+button,img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button{touch-action:manipulation}
+button:focus:not(:focus-visible){outline:none}
+body{min-height:100vh;color:#eaf6ff;font-family:Nunito,sans-serif;text-align:center;background:#07102a;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:url(wallpaper.jpg) center top/cover;z-index:-2}
+body::after{content:"";position:fixed;inset:0;background:linear-gradient(#0b3a6a55,#08213fee);z-index:-1}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
+main{max-width:440px;margin:auto;padding:24px 18px 48px}
+h1,h2{font-family:'Mountains of Christmas',cursive;font-weight:700;text-shadow:0 3px 0 #1c6fb5,0 0 18px #9fdcff}
+h1{font-size:2.4rem;line-height:1.25}
+.icon{width:76px;border-radius:18px;box-shadow:0 0 24px #2aa8ff;margin-bottom:14px;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-9px)}}
+#gate{min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#env{margin:30px 0 16px;width:220px;height:145px;border:0;cursor:pointer;border-radius:12px;position:relative;background:#5cc4f5;box-shadow:0 14px 40px #000a;animation:float 2s ease-in-out infinite}
+#env::before{content:"";position:absolute;inset:0;background:#bfeaff;clip-path:polygon(0 0,100% 0,50% 62%);border-radius:12px}
+#env span{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);font-size:2.4rem}
+#env.shake{animation:shake .4s}
+@keyframes shake{25%{transform:rotate(-10deg) scale(1.08)}75%{transform:rotate(10deg) scale(1.08)}}
+#bar{width:220px;height:10px;border:1px solid #8fd2ff;border-radius:9px;overflow:hidden;margin-top:12px}
+#bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,#6fd0ff 0 8px,#fff 8px 16px);transition:width .25s}
+#isi{display:none}
+.kartu{background:#0c3158e6;border:3px solid #fff;outline:3px solid #5cc4f5;border-radius:18px;padding:20px;margin-top:22px;opacity:0;transform:scale(.6) rotate(-4deg);transition:.6s cubic-bezier(.2,1.5,.4,1)}
+.kartu.muncul{opacity:1;transform:none}
+.kartu img{width:100%;border-radius:12px;display:block;margin-bottom:12px}
+.kartu p{line-height:1.7;margin-top:10px}
+.tombol{font:800 1rem Nunito,sans-serif;background:#1b86d1;color:#fff;border:2px solid #fff!important;border:0;border-radius:40px;padding:14px 24px;margin-top:20px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.es{position:fixed;top:0;left:0;right:0;height:42px;z-index:4;pointer-events:none;background:linear-gradient(#fff,#9fdcff99);clip-path:polygon(0 0,100% 0,100% 30%,94% 80%,89% 25%,81% 100%,74% 28%,66% 65%,58% 22%,50% 92%,42% 25%,34% 70%,27% 24%,19% 100%,12% 30%,6% 75%,0 35%)}
+.kartu{position:relative}
+.kartu::before{content:"";position:absolute;left:8px;right:8px;top:-10px;height:18px;border-radius:50% 45% 40% 55%;background:#fff}
+#intro{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 40%,#1b6bb0,#04122b 75%);animation:hilang .6s 4.4s forwards}
+@keyframes hilang{to{opacity:0;visibility:hidden}}
+#intro .besar{position:absolute;width:min(115vw,520px);top:50%;left:50%;margin:calc(min(115vw,520px)/-2) 0 0 calc(min(115vw,520px)/-2);opacity:.28;animation:putar 5s linear}
+@keyframes putar{from{transform:rotate(0) scale(.2)}to{transform:rotate(120deg) scale(1)}}
+#intro img{position:relative;width:130px;border-radius:30px;box-shadow:0 0 40px #8fdcff;animation:masuk 1.4s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes masuk{from{opacity:0;transform:scale(0) rotate(-180deg)}}
+.amplop{font-size:4rem;animation:terbang 1.2s 1.4s both}
+@keyframes terbang{from{opacity:0;transform:translate(-60vw,-30vh) rotate(-60deg)}}
+#intro p{position:relative;font-weight:800;animation:masuk2 1s 2.5s both}
+@keyframes masuk2{from{opacity:0;transform:translateY(20px)}}
+.muat{width:180px;height:6px;border-radius:6px;background:#ffffff33;overflow:hidden}
+.muat i{display:block;height:100%;background:#cdefff;animation:isi 4.4s linear both}
+@keyframes isi{from{width:0}}
+.kurung{position:relative;display:inline-block;margin-top:34px;padding:14px 26px 34px}
+.kurung .tombol{margin:0}
+.kurung.beku::after{content:"";position:absolute;inset:-6px;pointer-events:none;border:2px solid #e8faffdd;border-radius:22px 12px 26px 14px;background:linear-gradient(115deg,transparent 18%,#ffffffaa 22%,transparent 30%,transparent 62%,#ffffff77 66%,transparent 70%),linear-gradient(160deg,#e4f8ff99,#66bfef55 50%,#d5f3ff99);box-shadow:inset 0 0 22px #fff,0 0 20px #8fdcff}
+.kurung.beku::before{content:"";position:absolute;left:4px;right:4px;top:100%;height:26px;background:linear-gradient(#e4f8ff,#8fd4fa66);clip-path:polygon(0 0,100% 0,92% 75%,84% 10%,73% 100%,64% 15%,52% 70%,42% 10%,30% 90%,21% 15%,9% 60%)}
+.kurung.retak::after{background:linear-gradient(55deg,transparent 29%,#fff 29.7%,transparent 30.4%),linear-gradient(125deg,transparent 41%,#fff 41.7%,transparent 42.4%),linear-gradient(80deg,transparent 69%,#fff 69.7%,transparent 70.4%),linear-gradient(160deg,#e4f8ff88,#66bfef44,#d5f3ff88)}
+.kurung.shake{animation:shake .25s}
+main{padding-bottom:110px}
+.salju{position:fixed;left:-10%;right:-10%;bottom:-40px;height:90px;background:#f4fbff;border-radius:50% 50% 0 0;z-index:3;pointer-events:none}
+.pohon{position:fixed;bottom:30px;font-size:3.6rem;z-index:4;pointer-events:none}
+.tanggal{display:inline-block;margin-top:12px;background:#146aa8;border:2px dashed #fff;border-radius:30px;padding:8px 18px;font-weight:800}
+.topi{display:block;font-size:3rem;animation:float 2.4s ease-in-out infinite}
+.popup{position:fixed;inset:0;z-index:4;display:none;align-items:center;justify-content:center;padding:24px;background:#020b1ecc}
+.popup>div{width:100%;max-width:340px;padding:24px;border-radius:22px;background:#0c3158;border:3px solid #cdefff}
+.popup img{width:100%;border-radius:12px;margin:12px 0}
+.popup strong{display:block;font-size:2rem;color:#ffe27a}
+.akun{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px;padding:12px;border-radius:14px;background:#ffffff1a}
+.popup .akun img{width:44px;height:44px;margin:0;border-radius:10px}
+.akun span{flex-basis:100%;font-size:.9rem}
+.akun b{display:block;overflow-wrap:anywhere;color:#ffe27a}
+.popup{overflow-y:auto}.popup>div{margin:auto}
+.popup div>img{max-height:22vh;object-fit:cover}
+.kartu.muncul{animation:ayun 5s ease-in-out .7s infinite;box-shadow:0 8px 0 #7fb8dc,0 24px 34px #000a}
+@keyframes ayun{0%,100%{transform:perspective(700px) rotateY(0)}25%{transform:perspective(700px) rotateY(7deg) rotateX(3deg) translateY(-5px)}75%{transform:perspective(700px) rotateY(-7deg) rotateX(-2deg)}}
+.kartu img,#intro img{box-shadow:0 10px 20px #000a}
+.kartu img{animation:napas 3.5s ease-in-out infinite}
+@keyframes napas{50%{transform:scale(1.04) translateY(-4px)}}
+.tombol{box-shadow:0 7px 0 #0b4f83,0 14px 20px #0008;animation:denyut 1.8s ease-in-out infinite;transition:translate .1s,box-shadow .1s}
+.tombol:active{translate:0 6px;box-shadow:0 1px 0 #0b4f83}
+@keyframes denyut{50%{scale:1.06}}
+h1,h2{animation:timbul 3s ease-in-out infinite;text-shadow:0 1px 0 #bfe6ff,0 2px 0 #7cc4f0,0 3px 0 #3f93cc,0 4px 0 #1c6fb5,0 8px 14px #000b}
+@keyframes timbul{50%{translate:0 -5px;scale:1.03}}
+main>section>.icon{animation:putar3d 4s linear infinite}
+@keyframes putar3d{from{transform:perspective(500px) rotateY(0)}to{transform:perspective(500px) rotateY(360deg)}}
+#env{box-shadow:0 10px 0 #2b86b8,0 24px 30px #000a}
+.tanggal,.kartu p,#hint{animation:napas 4s ease-in-out infinite}
+.popup>div{animation:muncul3d .7s cubic-bezier(.2,1.5,.4,1)}
+@keyframes muncul3d{from{transform:perspective(600px) rotateX(-90deg) scale(.4)}}
+.kurung.beku{transform:perspective(500px) rotateX(8deg);filter:drop-shadow(0 12px 8px #0009)}
+.kurung.shake{animation:shake .25s}
+#putar{display:none}
+#vid{width:100%;max-height:60vh;border-radius:12px;background:#000}
+#kunci{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:linear-gradient(#04122bcc,#04122bee),url(wallpaper.jpg) center/cover;transition:translate .6s,opacity .6s}
+#kunci.buka{translate:0 -100%;opacity:0;pointer-events:none}
+.gembok{font-size:2.6rem;animation:float 2s ease-in-out infinite}
+#titik{display:flex;gap:16px}
+#titik i{width:14px;height:14px;border:2px solid #fff;border-radius:50%;transition:.2s}
+#titik i.isi{background:#fff;scale:1.3}
+#titik.salah{animation:shake .4s}
+#tombolpin{display:grid;grid-template-columns:repeat(3,72px);gap:16px}
+#tombolpin button{height:72px;border-radius:50%;border:1px solid #ffffff55;background:#ffffff22;color:#fff;font:800 1.6rem Nunito,sans-serif;animation:naik .5s var(--d) backwards}
+#tombolpin button:active{background:#ffffff88;scale:.9}
+@keyframes naik{from{opacity:0;transform:translateY(40px) scale(.4)}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="popup" id="vpop" role="dialog" aria-modal="true"><div><video id="vid" src="ultah.mp4" controls playsinline preload="metadata"></video><p id="vinfo"></p><button class="tombol" id="vtutup">Tutup</button></div></div>
+<div class="popup" id="popup" role="dialog" aria-modal="true"><div><h2>Berhasil diambil! 🎉</h2><img src="diamond.jpg" alt="Kotak diamond"><p>Kamu dapat diamond seharga</p><strong>Rp5.000 💎</strong><h2>Udah dapet cewe, dapet diamond pulak. Beh, mantep sudah! 😎🔥</h2><p>Diamond akan masuk dalam beberapa menit, atau mungkin sudah masuk sebelumnya. Cek akun game kamu ya!</p><div class="akun"><img src="icon.jpg" alt="Free Fire"><img src="google.png" alt="" onerror="this.remove()"><span>Diamond masuk ke akun Free Fire yang terhubung Google:<b>devanatrailar@gmail.com</b></span></div><button class="tombol" id="tutup">Oke, makasih!</button></div></div>
+<div id="kunci"><div class="gembok">🔒</div><p id="pesanpin">Masukkan PIN</p><div id="titik"><i></i><i></i><i></i><i></i><i></i><i></i></div><div id="tombolpin"><button style="--d:4.50s">1</button><button style="--d:4.55s">2</button><button style="--d:4.60s">3</button><button style="--d:4.65s">4</button><button style="--d:4.70s">5</button><button style="--d:4.75s">6</button><button style="--d:4.80s">7</button><button style="--d:4.85s">8</button><button style="--d:4.90s">9</button><span></span><button style="--d:4.95s">0</button><button style="--d:5s" aria-label="Hapus">⌫</button></div></div>
+<div id="intro"><svg class="besar" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#e9f8ff" stroke-width="2.6" stroke-linecap="round"><g transform="rotate(0 50 50)"><path d="M50 50V4M50 14l-9-9M50 14l9-9M50 27l-13-12M50 27l13-12M50 39l-8-8M50 39l8-8"/></g><g transform="rotate(60 50 50)"><path d="M50 50V4M50 14l-9-9M50 14l9-9M50 27l-13-12M50 27l13-12M50 39l-8-8M50 39l8-8"/></g><g transform="rotate(120 50 50)"><path d="M50 50V4M50 14l-9-9M50 14l9-9M50 27l-13-12M50 27l13-12M50 39l-8-8M50 39l8-8"/></g><g transform="rotate(180 50 50)"><path d="M50 50V4M50 14l-9-9M50 14l9-9M50 27l-13-12M50 27l13-12M50 39l-8-8M50 39l8-8"/></g><g transform="rotate(240 50 50)"><path d="M50 50V4M50 14l-9-9M50 14l9-9M50 27l-13-12M50 27l13-12M50 39l-8-8M50 39l8-8"/></g><g transform="rotate(300 50 50)"><path d="M50 50V4M50 14l-9-9M50 14l9-9M50 27l-13-12M50 27l13-12M50 39l-8-8M50 39l8-8"/></g><path d="M50 38l10 6v12l-10 6-10-6V44z"/></g></svg><img src="icon.jpg" alt=""><div class="amplop">✉️</div><p>Ada pesan dari Anton untuk Fahmi…</p><div class="muat"><i></i></div></div>
+<div class="es"></div>
+<div class="salju"></div>
+<audio id="booyah" src="booyah.mp3" preload="auto"></audio>
+<main>
+  <section id="gate">
+    <img class="icon" src="icon.jpg" alt="Ikon game">
+    <h1>Ada kado es baru untuk Khairul Fahmi</h1>
+    <button id="env" aria-label="Buka surat"><span>🎁</span></button>
+    <p id="hint" aria-live="polite">Ketuk suratnya 5 kali</p>
+    <div id="bar"><i></i></div>
+  </section>
+  <section id="isi">
+    <img class="icon" src="icon.jpg" alt="">
+    <h1>Selamat ulang tahun,<br>Khairul Fahmi! ❄️</h1>
+    <p class="tanggal">Sabtu, 26 Desember 2026</p>
+    <div class="kartu"><p id="ketik"></p></div>
+    <div class="kartu"><img src="wallpaper.jpg" alt="Karakter game"><h2>Sang jagoan hari ini</h2></div>
+    <div class="kartu"><img src="diamond.jpg" alt="Kotak diamond"><h2>Hadiah diamond dari Anton 💎</h2>
+      <p>Maaf ya, jumlahnya tidak banyak. Semoga tetap bikin kamu senang!</p>
+      <div class="kurung beku"><button class="tombol" id="klaim">🧊 Hadiah beku (0/12)</button></div><br><button class="tombol" id="putar">Putar video 🎬</button><p id="info" aria-live="polite"></p></div>
+    <div class="kartu"><img src="icon.jpg" alt="Ikon game"><h2>Booyah di umur baru! 🏆</h2>
+      <button class="tombol" id="lagu">Putar suara 🎵</button></div>
+  </section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+let ac,klik=0;
+function nada(f,t=0,d=.25,type='triangle'){
+  const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;
+  o.type=type;o.frequency.value=f;
+  g.gain.setValueAtTime(.18,s);g.gain.exponentialRampToValueAtTime(.001,s+d);
+  o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d);
+}
+const au=$('#booyah');
+function tombolLagu(t){$('#lagu').textContent=t}
+function lagu(){au.currentTime=0;au.play().catch(()=>tombolLagu('Ketuk untuk putar suara 🎵'))}
+au.onplaying=()=>tombolLagu('Sedang diputar… 🔊');
+au.onended=()=>tombolLagu('Putar suara lagi 🔁');
+au.onerror=()=>tombolLagu('booyah.mp3 belum ada');
+const cv=$('#c'),x=cv.getContext('2d');let p=[];
+// suara es: desis retakan + denting kaca
+function retakEs(t,d,v){
+  const n=ac.sampleRate*d,buf=ac.createBuffer(1,n,ac.sampleRate),a=buf.getChannelData(0);
+  for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/n,3)*(Math.random()<.35?1:.2);
+  const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
+  s.buffer=buf;f.type='highpass';f.frequency.value=1800;g.gain.value=v;
+  s.connect(f).connect(g).connect(ac.destination);s.start(ac.currentTime+t);
+}
+function denting(j,sebar){for(let i=0;i<j;i++)nada(2200+Math.random()*4000,Math.random()*sebar,.12+Math.random()*.25,'sine')}
+function pecahEs(){retakEs(0,.9,1.2);retakEs(.08,.6,.8);denting(22,.6);nada(110,0,.35,'sine')}
+function ukur(){cv.width=innerWidth;cv.height=innerHeight}ukur();onresize=ukur;
+function ledak(px,py,n){for(let i=0;i<n;i++)p.push({x:px,y:py,vx:(Math.random()-.5)*11,vy:Math.random()*-11,u:90,
+  s:['💎','❄️','🧊','✨'][i%4]})}
+const kp=document.createElement('canvas');kp.width=kp.height=64;
+(()=>{const g=kp.getContext('2d');g.translate(32,32);g.strokeStyle='#f2fbff';g.lineWidth=3;g.lineCap='round';
+for(let a=0;a<6;a++){g.beginPath();g.moveTo(0,0);g.lineTo(0,-29);[[11,7],[19,9]].forEach(([y,w])=>{g.moveTo(-w,-y-w);g.lineTo(0,-y);g.lineTo(w,-y-w)});g.stroke();g.rotate(Math.PI/3)}})();
+let salju=Array.from({length:28},()=>({x:Math.random(),y:Math.random(),r:6+Math.random()*16,a:Math.random()*6}));
+(function gambar(){
+  x.clearRect(0,0,cv.width,cv.height);x.fillStyle='#fff';
+  salju.forEach(s=>{s.y=(s.y+s.r/9000)%1;s.a+=.012;x.save();x.translate(s.x*cv.width+Math.sin(s.a)*14,s.y*cv.height);x.rotate(s.a/2);x.drawImage(kp,-s.r/2,-s.r/2,s.r,s.r);x.restore()});
+  x.font='22px serif';
+  p=p.filter(q=>q.u-->0);p.forEach(q=>{q.vy+=.25;q.x+=q.vx;q.y+=q.vy;x.fillText(q.s,q.x,q.y)});
+  requestAnimationFrame(gambar);
+})();
+let pin='';
+document.querySelectorAll('#tombolpin button').forEach(b=>b.onclick=()=>{
+  ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();
+  if(pin.length>=6)return;
+  pin=b.textContent==='⌫'?pin.slice(0,-1):pin+b.textContent;
+  nada(700+pin.length*80,0,.1,'sine');
+  document.querySelectorAll('#titik i').forEach((d,i)=>d.classList.toggle('isi',i<pin.length));
+  if(pin.length<6)return;
+  if(pin==='085231'){$('.gembok').textContent='🔓';[660,990,1320].forEach((f,i)=>nada(f,i*.1,.25,'sine'));setTimeout(()=>$('#kunci').classList.add('buka'),350)}
+  else{$('#titik').classList.add('salah');$('#pesanpin').textContent='PIN salah, coba lagi';nada(160,0,.35,'square');
+    setTimeout(()=>{pin='';$('#titik').classList.remove('salah');document.querySelectorAll('#titik i').forEach(d=>d.classList.remove('isi'))},600)}
+});
+$('#env').onclick=e=>{
+  if(klik>=5)return;
+  ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();
+  klik++;nada(300+klik*120,0,.2,'square');
+  const el=$('#env'),r=el.getBoundingClientRect();
+  el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');
+  ledak(r.x+r.width/2,r.y+r.height/2,8);
+  $('#bar i').style.width=klik*20+'%';
+  $('#hint').textContent=klik<5?'Ketuk '+(5-klik)+' kali lagi':'Suratnya terbuka!';
+  if(klik==5){lagu();setTimeout(buka,700)}
+};
+function buka(){
+  $('#gate').style.display='none';$('#isi').style.display='block';scrollTo(0,0);
+  ledak(cv.width/2,cv.height*.6,70);
+  document.querySelectorAll('.kartu').forEach((k,i)=>setTimeout(()=>{k.classList.add('muncul');nada(880+i*150,0,.3,'sine')},400+i*900));
+  const teks='Hai Fahmi! Selamat bertambah umur. Semoga sehat selalu, rezekinya lancar, cita-citanya tercapai, dan makin jago mainnya. Makasih sudah jadi teman yang baik!';
+  let i=0;const t=setInterval(()=>{$('#ketik').textContent=teks.slice(0,++i);if(i>=teks.length)clearInterval(t)},35);
+}
+let diambil=false;
+
+function sudah(){$('#klaim').textContent='Sudah diambil ✅';$('#info').textContent='Hadiah berikutnya tersedia tahun depan 🎁'}
+let pecah=0;
+$('#klaim').onclick=()=>{
+  if(diambil){$('#klaim').textContent='Sudah diambil ✅';return}
+  const b=$('#klaim'),k=b.parentElement,q=k.getBoundingClientRect();
+  pecah++;if(pecah<12){retakEs(0,.12+pecah*.015,.5+pecah*.05);denting(2,.05)}else pecahEs();ledak(q.x+q.width/2,q.y,5);
+  k.classList.remove('shake');void k.offsetWidth;k.classList.add('shake');
+  if(pecah<12){b.textContent='🧊 Spam terus! ('+pecah+'/12)';k.classList.toggle('retak',pecah>=6);return}
+  k.classList.remove('beku','retak');
+  diambil=true;
+  ledak(cv.width/2,cv.height*.7,80);[660,880,1100,1320].forEach((f,i)=>nada(f,i*.1,.3,'sine'));
+  $('#klaim').textContent='Hadiah diambil 💎';
+  $('#info').textContent='Selamat! Kamu dapat diamond seharga Rp5.000 💎';
+  setTimeout(()=>$('#popup').style.display='flex',700);
+};
+$('#tutup').onclick=()=>{$('#popup').style.display='none';$('.kurung').style.display='none';$('#putar').style.display='inline-block';$('#info').textContent='Kamu dapat diamond seharga Rp5.000 💎 Masuk dalam beberapa menit, atau sudah masuk sebelumnya. Hadiah berikutnya tersedia tahun depan 🎁'};
+const vid=$('#vid');
+$('#putar').onclick=()=>{au.pause();tombolLagu('Putar suara lagi 🔁');$('#vpop').style.display='flex';vid.currentTime=0;vid.play().catch(()=>{})};
+$('#vtutup').onclick=()=>{vid.pause();$('#vpop').style.display='none'};
+vid.onerror=()=>$('#vinfo').textContent='ultah.mp4 belum ada';
+$('#lagu').onclick=()=>{vid.pause();lagu()};
+</script>
+</body>
+</html>
